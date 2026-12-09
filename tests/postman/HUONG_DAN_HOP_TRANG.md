@@ -188,3 +188,8 @@ Bảng 200 test case hộp trắng đầy đủ (tự động, ngoài Postman) n
 | Mã | Hàm | Điểm quyết định | Đường đi | Dữ liệu vào | Mong đợi | Thực tế | Kết quả |
 |---|---|---|---|---|---|---|---|
 | P6 | POST /api/cart | D5 `!isInt(quantity,1)` | Start→D1…D5(T)→400 | `{productId, quantity:0}` | 400 | 400 | Pass |
+
+
+Hãy xây dựng hoàn chỉnh website bán quần áo "Thread Theory Store" theo file đặc tả đính kèm
+(Yêu cầu đề tài.pdf). Làm đủ 36 yêu cầu chức năng FR-01 → FR-36, quy tắc nghiệp vụ mục 4,
+dữ liệu mục 5 và API mục 6.2. Giao diện bằng tiếng Việt.
