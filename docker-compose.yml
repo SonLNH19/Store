@@ -1,0 +1,43 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment: { POSTGRES_USER: thread, POSTGRES_PASSWORD: thread, POSTGRES_DB: thread }
+    ports: ["5433:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U thread -d thread"], interval: 3s, retries: 20 }
+
+  # Throwaway test database: no volume, data lives only as long as the container.
+  db_test:
+    image: postgres:16-alpine
+    environment: { POSTGRES_USER: thread, POSTGRES_PASSWORD: thread, POSTGRES_DB: thread_test }
+    ports: ["5434:5432"]
+    tmpfs: [/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U thread -d thread_test"], interval: 3s, retries: 20 }
+
+  api:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    environment:
+      DATABASE_URL: postgres://thread:thread@db:5432/thread
+      JWT_SECRET: ${JWT_SECRET:-dev-secret-change-me}
+      PORT: 5000
+    ports: ["5000:5000"]
+    depends_on: { db: { condition: service_healthy } }
+
+  api_test:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    environment:
+      DATABASE_URL: postgres://thread:thread@db_test:5432/thread_test
+      JWT_SECRET: test-secret
+      PORT: 5011
+    ports: ["5011:5011"]
+    depends_on: { db_test: { condition: service_healthy } }
+    profiles: [test]
+
+  web:
+    build: { context: frontend }
+    environment: { API_URL: http://api:5000 }
+    ports: ["5173:5173"]
+    depends_on: [api]
+
+volumes:
+  pgdata:

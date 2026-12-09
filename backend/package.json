@@ -1,0 +1,24 @@
+{
+  "name": "thread-theory-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "start": "node local-server.js",
+    "test": "node --test test/",
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=app.js --test-coverage-include=db.js test/",
+    "postman:coverage": "c8 --include app.js --reporter=text --reporter=html --report-dir ../tests/postman/coverage node scripts/postman-coverage.js",
+    "postman:manual": "c8 --include app.js --reporter=text --reporter=html --report-dir ../tests/postman/coverage node scripts/postman-coverage.js --manual"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.16.0"
+  },
+  "devDependencies": {
+    "c8": "^12.0.0",
+    "newman": "^6.2.3"
+  }
+}
